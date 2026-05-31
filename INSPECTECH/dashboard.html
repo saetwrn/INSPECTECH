@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <header>
+        
+        <div class="contenedor">
+    <p id="usuarioActivo"></p>
+</div>
+
+        <h1>INSPECTECH</h1>
+
+        <nav>
+            <a href="dashboard.html">Inicio</a>
+            <a href="inspecciones.html">Inspecciones</a>
+            <a href="historial.html">Historial</a>
+            <a href="reportes.html">Reportes</a>
+            <a href="login.html">Cerrar sesión</a>
+        </nav>
+
+    </header>
+
+    <section class="contenedor">
+
+    <h2>
+        Bienvenido al Sistema de Gestión PND
+    </h2>
+
+    <p>
+        Administra inspecciones,
+        consulta historial,
+        genera reportes y analiza resultados.
+    </p>
+
+    </section>
+    
+    <section class="dashboard">
+
+        <div class="card">
+            <h2 id="totalInspecciones">0</h2>
+            <p>Inspecciones</p>
+        </div>
+
+        <div class="card">
+            <h2 id="totalAprobadas">0</h2>
+            <p>Aprobadas</p>
+        </div>
+
+        <div class="card">
+            <h2 id="totalReparacion">0</h2>
+            <p>En reparación</p>
+        </div>
+
+        <div class="card">
+            <h2 id="totalFueraServicio">0</h2>
+            <p>Fuera de servicio</p>
+        </div>
+        
+        <div class="card">
+
+    <h2 id="totalAlertas">0</h2>
+
+    <p>Reinspecciones Pendientes</p>
+
+</div>
+
+    </section>
+
+<section class="contenedor">
+
+    <h2>Estadísticas de Inspecciones</h2>
+
+    <canvas id="graficaEstados"></canvas>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script src="js/app.js"></script>
+    <script>
+
+        cargarDashboardMySQL();
+
+        cargarGraficaMySQL();
+
+    </script>
+
+    <script>
+
+let rol =
+localStorage.getItem("rol");
+
+if(!rol){
+
+    window.location.href =
+    "login.html";
+
+}
+
+</script>
+    
+</body>
+
+</html>
